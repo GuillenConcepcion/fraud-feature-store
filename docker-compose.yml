@@ -1,0 +1,33 @@
+version: "3.9"
+
+services:
+  redis-online-store:
+    image: redis:7.2-alpine
+    container_name: odysseus-fraud-redis-online
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--save", "60", "1", "--loglevel", "warning"]
+    restart: unless-stopped
+
+  fraud-feature-store-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: odysseus-fraud-feature-store-api
+    ports:
+      - "8005:8005"
+    depends_on:
+      - redis-online-store
+    restart: unless-stopped
+
+  fraud-feature-store-dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: odysseus-fraud-feature-store-dashboard
+    command: ["streamlit", "run", "src/dashboard.py", "--server.port=8501", "--server.address=0.0.0.0"]
+    ports:
+      - "8501:8501"
+    depends_on:
+      - fraud-feature-store-api
+    restart: unless-stopped

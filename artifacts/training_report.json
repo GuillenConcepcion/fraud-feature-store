@@ -1,0 +1,39 @@
+{
+  "offline_features_parquet": "D:\\LabD\\Proyecto Odysseus\\experiments\\fraud-feature-store\\data\\user_transactions.parquet",
+  "training_labels_parquet": "D:\\LabD\\Proyecto Odysseus\\experiments\\fraud-feature-store\\data\\training_labels.parquet",
+  "registry_db": "D:\\LabD\\Proyecto Odysseus\\experiments\\fraud-feature-store\\feature_repo\\data\\registry.db",
+  "online_store_db": "D:\\LabD\\Proyecto Odysseus\\experiments\\fraud-feature-store\\feature_repo\\data\\online_store.db",
+  "active_online_backend": "sqlite_wal",
+  "entities_materialized": {
+    "user_transaction_stats": 300
+  },
+  "metrics_out_of_time_test": {
+    "roc_auc": 0.9937,
+    "pr_auc": 0.8958,
+    "brier_score": 0.01081,
+    "f1_score": 0.8889,
+    "precision": 0.875,
+    "recall": 0.9032
+  },
+  "robust_amount_stats": {
+    "median_eur": 41.71,
+    "iqr_eur": 48.59,
+    "skewness": 3.185
+  },
+  "psi_by_feature": {
+    "current_amount": 0.02302,
+    "tx_count_24h": 0.00214,
+    "avg_tx_amount_7d": 0.07586,
+    "max_tx_amount_30d": 0.0731,
+    "amount_to_avg_7d_ratio": 0.02762,
+    "amount_to_max_30d_ratio": 0.03168
+  },
+  "max_psi": 0.07586,
+  "latency_benchmark": {
+    "online_store_median_ms": 1.732,
+    "online_store_p95_ms": 3.152,
+    "raw_parquet_aggregation_median_ms": 6.038,
+    "raw_parquet_aggregation_p95_ms": 8.071,
+    "speedup_factor_x": 3.5
+  }
+}

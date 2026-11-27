@@ -1,0 +1,34 @@
+# ==============================================================================
+# FEAST FEATURE STORE CONFIGURATION - PRODUCCIÓN EN LA NUBE (GCP / AWS)
+# ==============================================================================
+# Equivalente Cloud-Native de producción. El código de entrenamiento y FastAPI
+# permanece 100% idéntico (cero cambios en Python).
+# ==============================================================================
+project: odysseus_fraud_feature_store
+provider: gcp  # Alternativa AWS: provider: aws
+
+# 1. Registro Central en Cloud Storage (GCS o AWS S3)
+registry:
+  path: gs://odysseus-mlops-feature-registry-prod/fraud/registry.db
+  # Alternativa AWS S3: s3://odysseus-mlops-feature-registry-prod/fraud/registry.db
+  cache_ttl_seconds: 60
+
+# 2. Almacén Online de Baja Latencia (Redis Memorystore / ElastiCache o DynamoDB)
+online_store:
+  type: redis
+  connection_string: "redis-fraud-online.odysseus.internal:6379,ssl=true"
+  # Alternativa AWS DynamoDB:
+  # type: dynamodb
+  # region: us-east-1
+
+# 3. Almacén Offline Escalable (BigQuery, Snowflake o S3 + Athena)
+offline_store:
+  type: bigquery
+  dataset: odysseus_fraud_offline_store
+  # Alternativa AWS Athena / Snowflake:
+  # type: athena
+  # data_source: AwsDataCatalog
+  # database: odysseus_fraud_lakehouse
+  # s3_staging_location: s3://odysseus-athena-staging/fraud/
+
+entity_key_serialization_version: 2
