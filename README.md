@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="images/fraud_feature_store_banner.png" alt="Real-Time Fraud Feature Store Banner" width="100%" />
+</div>
+
 # 🛡️ Real-Time Fraud Feature Store (Feast) — Sub-Millisecond Online Serving & Zero-Leakage Point-in-Time MLOps
 
 <div align="center">
